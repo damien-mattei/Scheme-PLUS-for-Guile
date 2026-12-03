@@ -24,7 +24,7 @@
     <p><br>
     </p>
     <p><b>Documentation:</b> the API of Scheme+ for Guile is almost identical to the one of Scheme+ for Racket , see the
-    <a href="https://docs.racket-lang.org/Scheme-PLUS-for-Racket/index.html" target="_blank">documentation of Scheme+ for Racket</a>.
+    <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html" target="_blank">documentation of Scheme+ for Racket</a>.
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
     <h2><u>Changes of version 20.6:</u></h2>
@@ -124,8 +124,8 @@ display fib(25)
 	  , the last versions of Scheme+ allow infix operator precedence using the classic parenthesis ( ) .</div>
 	<div style="margin-left: 40px;"> example: {3 * (3 + 2) + 2} gives the result 17 but beware that now we can no longer write {x <- (cons + arg-list)} but instead (define op+ +) , {x <- (cons op+ arg-list)} , this makes Scheme+ a bit less compatible with Scheme than the previous versions were.</div>
 	
-    <p style="margin-left: 40px;">Assignment from right to left : <b>{y ← 7}</b></p>
-    <p style="margin-left: 40px;">Assignment from left to right :
+<p style="margin-left: 40px;">Assignment from right to left : <b>{y ← 7}</b></p>
+<p style="margin-left: 40px;">Assignment from left to right :
   <b>{7 → y}</b></p>
 <p><font size="+3">⥆</font>&nbsp; or &lt;+ : Define and assign a
 new variable in the current environment ,example : <font
@@ -638,11 +638,11 @@ style="color: #fb660a">%load-path</span><span style="color: #ffffff">))))</span>
 guile -L &lt;directory of Scheme+ for Guile&gt; ...
 export GUILE_LOAD_PATH=&lt;directory of Scheme+ for Guile&gt;:$GUILE_LOAD_PATH
 </pre>
-    <p>or copy them in the site directory of Guile , as documented here: <a href="https://www.gnu.org/software/guile/manual/html_node/Installing-Site-Packages.html"
-        target="_blank">https://www.gnu.org/software/guile/manual/html_node/Installing-Site-Packages.html</a></p>
-    <p>After an update of Scheme+ remove the compiled files of Guile : rm -rf ~/.cache/guile</p>
-    <p>Run the tests : tests/run-tests.sh</p>
-		<br>
+<p>or copy them in the site directory of Guile , as documented here: <a href="https://www.gnu.org/software/guile/manual/html_node/Installing-Site-Packages.html"
+target="_blank">https://www.gnu.org/software/guile/manual/html_node/Installing-Site-Packages.html</a></p>
+<p>After an update of Scheme+ remove the compiled files of Guile : rm -rf ~/.cache/guile</p>
+<p>Run the tests : tests/run-tests.sh</p>
+<br>
 <h2><u>6. Idea and rationale:</u></h2>
     <p>The core language of <a href="https://en.wikipedia.org/wiki/Scheme_%28programming_language%29"
         target="_blank">Scheme</a> and <a href="https://en.wikipedia.org/wiki/Lisp_%28programming_language%29"
