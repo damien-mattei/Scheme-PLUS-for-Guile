@@ -112,7 +112,7 @@ ANNOTATION-ON
 
   (define (res i j)
     (type ℕ i j k)
-    {sum <+ 0}
+    {sum <+ 0.0}
     (type ℝ sum)
     (for ({k <+ 0} {k < p1} {k <- k + 1})
 	 {sum <- sum + v1[i][k] * v2[k][j]})
