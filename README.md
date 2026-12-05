@@ -56,7 +56,7 @@ guile -L &lt;directory of Scheme+ for Guile&gt; program.scm
 <li>A datum comment #;(...) at the top level of a file is removed by the parser.</li>
 </ul>
 <p><b>The overloading</b> keeps the mechanism of the previous versions for Guile (the overloaded operator is a closure that keeps the original one) with the interface of Racket : overload-operator (1 predicate : n-ary , 2 predicates : binary) , overload-unary-operator , overload-procedure , overload-square-brackets , with the optional list of the return types. The names of the previous versions are kept.</p>
-<p><b>Sweet-expressions (SRFI 110):</b> a program can be written with the indentation instead of the parenthesis , as with <a href="https://github.com/damien-mattei/SRFI-110-for-Racket" target="_blank">SRFI 110 for Racket</a> (its reader is translated for Guile : SRFI-110/kernel.scm) , with the curly infix and all of Scheme+. It is converted by the parser sweet-infix2prefix4guile.scm :</p>
+<p><b>Sweet-expressions (SRFI 110):</b> a program can be written with the indentation instead of the parenthesis , as with <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-110" target="_blank">SRFI 110 for Racket</a> (its reader is translated for Guile : SRFI-110/kernel.scm) , with the curly infix and all of Scheme+. It is converted by the parser sweet-infix2prefix4guile.scm :</p>
 <pre>
 guile -L &lt;directory of Scheme+ for Guile&gt; -e main -s sweet-infix2prefix4guile.scm program-sweet+.scm &gt; program.scm
 </pre>
