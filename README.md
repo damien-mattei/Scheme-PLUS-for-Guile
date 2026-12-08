@@ -1207,6 +1207,25 @@ vector?))
 ```
 {% endhighlight %}
 
+<p>The neural network with N hidden layers and its back propagation , in examples/ (converted by <b>make</b> in
+examples/ , run as written in the header of each program) , in three versions :</p>
+<ul>
+<li><a href="examples/exo_retropropagationNhidden_layers_matrix_v3_by_vectors4guile%2B.scm">exo_retropropagationNhidden_layers_matrix_v3_by_vectors4guile+.scm</a>
+, translated from the version 3 of Scheme+ for Racket , with the module
+<a href="examples/matrix-by-vectors%2B.scm">(matrix-by-vectors+)</a> : <b>no GOOPS</b> , all the overloading is the one
+of Scheme+ (* and · overloaded for the matrices , the square brackets of the matrices overloaded in the module and used
+by the program , + of two vectors , uniform) ; the network is a record (define-record-type) built by a procedure with
+keywords (<code>(make-ReseauRetroPropagation #:nc #(1 2 1) #:nbiter 5000 ...)</code>) , its methods are procedures , the
+seed of random is fixed : the results are the same at each run ;</li>
+<li><a href="examples/exo_retropropagationNhidden_layers_matrix_v2_by_vectors4guile%2B.scm">exo_retropropagationNhidden_layers_matrix_v2_by_vectors4guile+.scm</a>
+, the version 2 , with the module <a href="examples/matrix%2B.scm">(matrix+)</a> : the overloading of Scheme+ , the
+network and the matrix are classes of GOOPS ;</li>
+<li><a href="examples/exo_retropropagationNhidden_layers_matrix_v2_by_vectors4guile-goops%2B.scm">exo_retropropagationNhidden_layers_matrix_v2_by_vectors4guile-goops+.scm</a>
+, the version 2 with the overloading of GOOPS (define-method) , kept for comparison.</li>
+</ul>
+<p>The three use the type annotation (ANNOTATION-ON) : the parser resolves the square brackets of the vectors and of the
+matrices and the overloads when it converts the programs.</p>
+
     
 <h2><br>
     </h2>
