@@ -1007,8 +1007,8 @@
       ((eof-object? (my-peek-char port)) (my-peek-char port))
       (else
         ; Not EOF. Read in the next character, and start acting on it.
-        (let ((c (my-read-char port))
-              (rest (read-until-delim port neoteric-delimiters)))
+        (let* ((c (my-read-char port)) ; let* : c then rest , the order of the inits of a let is not specified in Scheme
+               (rest (read-until-delim port neoteric-delimiters)))
           (cond
             ((null? rest) c) ; only one char after #\ - so that's it!
             (else ; More than one char; do a lookup.
