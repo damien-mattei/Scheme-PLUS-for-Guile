@@ -27,7 +27,7 @@
     <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html" target="_blank">documentation of Scheme+ for Racket</a>.
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
-    <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a>.</p>
+    <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a>.</p>
     <h2><u>Changes of version 21.0:</u></h2>
 <p>The version number is now the one of Scheme+ for Racket : the code is at the same level (the support of RacketScript , in Racket 21.0 , concerns only Racket). In the back propagation examples the values have the declared types (the reals are written 1.0 , 0.0 , 10.0) and the headers give the ways to run them.</p>
     <h2><u>Changes of version 20.6:</u></h2>
