@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 21.0 for Guile Scheme<br>
+          style="color: #999999;"> <font size="+2">version 21.0.1 for Guile Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,6 +28,14 @@
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a>.</p>
+    <h2><u>Changes of version 21.0.1:</u></h2>
+<p>The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (let* in process-char , the
+character read before the rest in read-until-delim of SRFI 105 , and in read-digits , read-symbol-elements and
+accumulate-ichar of SRFI 110) : the order of evaluation of the arguments of a call and of the inits of a let is not
+specified in Scheme ; the results are the same with Guile. The example of back propagation version 3
+(examples/exo_retropropagationNhidden_layers_matrix_v3_by_vectors4guile+.scm , with the module (matrix-by-vectors+)) ,
+translated from the version 3 of Scheme+ for Racket : no GOOPS , the overloading of Scheme+ only , a record built with
+keywords , a fixed seed. The links to the other versions of Scheme+ (Racket , Kawa , CHICKEN , Chez Scheme).</p>
     <h2><u>Changes of version 21.0:</u></h2>
 <p>The version number is now the one of Scheme+ for Racket : the code is at the same level (the support of RacketScript , in Racket 21.0 , concerns only Racket). In the back propagation examples the values have the declared types (the reals are written 1.0 , 0.0 , 10.0) and the headers give the ways to run them.</p>
     <h2><u>Changes of version 20.6:</u></h2>
@@ -559,7 +567,7 @@ Short infix expressions also work at the REPL with the curly infix reader of Gui
         title="Guile Scheme" alt="Guile Scheme web site" width="156" height="76"
         border="0"></a><br>
     <br>
-    <p>This version needs Guile Scheme version 3. Version 21.0 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
+    <p>This version needs Guile Scheme version 3. Version 21.0.1 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
       (the previous versions with Guile 3.0.7 on <b>Mac</b><font color="#9999ff"><b> </b><b>OS</b></font>
       and Guile 3.0.1 under <b>Linux</b>).<br>
       <br>
