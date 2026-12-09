@@ -301,16 +301,16 @@ ANNOTATION-ON
   (type ℝ {z[][]})
   (display "Test des exemples :") (newline)
   {err <+ 0.0}
-  (declare entree sortie_attendue ᐁ1)
-  (type ℝ ᐁ1 err)
+  (declare entree sortie_attendue ᐁ)
+  (type ℝ ᐁ err)
   (type vector? sortie_attendue)
   (for-each-in (entree-sortie_attendue (vector->list Lexemples))
 	       {entree <- (car entree-sortie_attendue)}
 	       {sortie_attendue <- (cdr entree-sortie_attendue)}
 	       (accepte_et_propage nbp entree)
 	       (format #t "~a --> ~a : on attendait ~a~%" entree {z[vector-length(z) - 1]} sortie_attendue)
-	       {ᐁ1 <- sortie_attendue[0] - z[vector-length(z) - 1][0]} ; erreur sur un element
-	       {err <- err + ᐁ1 ²})                             ; l'erreur quadratique totale
+	       {ᐁ <- sortie_attendue[0] - z[vector-length(z) - 1][0]} ; erreur sur un element
+	       {err <- err + ᐁ ²})                             ; l'erreur quadratique totale
   {err <- err * 0.5}
   (display "Error on examples=") (display err) (newline))
 
