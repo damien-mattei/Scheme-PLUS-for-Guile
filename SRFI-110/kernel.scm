@@ -940,7 +940,8 @@
     (let ((c (my-peek-char port)))
       (case c
         ((#\1 #\2 #\3 #\4 #\5 #\6 #\7 #\8 #\9)
-          (cons (my-read-char port) (read-digits port)))
+          (my-read-char port) ; consume c , then read the rest : the order of evaluation of the arguments of a call is not specified in Scheme
+          (cons c (read-digits port)))
         (else '())))) ; not cond expression
 
   ;; FIXME See comment in read-digits: It might be a good idea to use
@@ -1548,9 +1549,8 @@
               ((eqv? c2 #\v)   (cons (integer->char #x000b) ; extension
                                      (read-symbol-elements port)))
               ((eqv? c2 #\x) ; inline hex escape =  \x hex-scalar-value ;
-                (cons 
-                      (read-inline-hex-escape port)
-                      (read-symbol-elements port))))))
+                (let* ((e (read-inline-hex-escape port))) ; let* : the escape , then the rest : the order of evaluation of the arguments of a call is not specified in Scheme
+                  (cons e (read-symbol-elements port)))))))
         (else (cons c (read-symbol-elements port))))))
 
   ; Extension: When reading |...|, *include* the bars in the symbol, so that
@@ -2238,7 +2238,8 @@
   (: accumulate-ichar (input-port -> (list-of char)))
   (define (accumulate-ichar port)
     (if (char-ichar? (my-peek-char port))
-        (cons (my-read-char port) (accumulate-ichar port))
+        (let* ((c (my-read-char port))) ; let* : the char , then the rest : the order of evaluation of the arguments of a call is not specified in Scheme
+          (cons c (accumulate-ichar port)))
         '()))
 
   (define (consume-ff-vt port)
