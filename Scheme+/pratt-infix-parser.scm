@@ -88,7 +88,7 @@
       (error 'pratt-infix-parser "nud : unexpected end of input"))
     (define tok (car toks))
     (define key (token-key tok))
-    (define h (and (symbol? key) (hash-ref nud-table key #f)))
+    (define h (and (symbol? key) (not (literal? key)) (hash-ref nud-table key #f))) ; a literal is an operand
     (if h
         (h tok (cdr toks) creator)
         (values tok (cdr toks))))
@@ -109,7 +109,7 @@
       (if (null? toks)
           (values left toks)
           (let* ([key (token-key (car toks))]
-                 [h (and (symbol? key) (hash-ref led-table key #f))])
+                 [h (and (symbol? key) (not (literal? key)) (hash-ref led-table key #f))]) ; a literal is not an operator
             (if (and h (> (car h) min-bp))
                 (let-values ([(new-left toks2) ((cdr h) (car toks) left (cdr toks) creator)])
                   (loop new-left toks2))

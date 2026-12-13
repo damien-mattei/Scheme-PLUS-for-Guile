@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 21.0.1 for Guile Scheme<br>
+          style="color: #999999;"> <font size="+2">version 22.0 for Guile Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,6 +28,17 @@
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a>.</p>
+    <h2><u>Changes of version 22.0:</u></h2>
+<p>The new declaration <code>(declare-literal op ...)</code> tells the parser of Scheme+ to leave <code>op</code> as it
+is written in the rest of the file : <code>op</code> is no more an infix operator for it , because it belongs to the
+syntax of an other macro (in Scheme+ for Racket , the <code>-&gt;</code> of <code>_fun</code> in its FFI). For example a
+macro of the program whose syntax has the literal <code>-&gt;</code> : with <code>(declare-literal -&gt;)</code> ,
+<code>(arrow -&gt; 5)</code> and <code>{r &lt;+ (arrow -&gt; 5)}</code> are kept as written , instead of being read
+<code>(-&gt; arrow 5)</code>. The declaration concerns the guess of the infix expressions in <code>( )</code> and the
+two parsers (Pratt and the old one) , also when the first element of the form is a procedure or a macro of the file ;
+<code>{a -&gt; b}</code> stays <code>(-&gt; a b)</code> (the simple rule of SRFI 105) ; it holds only in the file where
+it is written. The test <code>tests/test-declare-literal+.scm</code> (33 checks). The version 22.0 is the one of the five versions of
+Scheme+ (Racket , Guile , Kawa , CHICKEN , Chez Scheme) , at the same level for <code>declare-literal</code>.</p>
     <h2><u>Changes of version 21.0.1:</u></h2>
 <p>The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (let* in process-char , the
 character read before the rest in read-until-delim of SRFI 105 , and in read-digits , read-symbol-elements and
@@ -567,7 +578,7 @@ Short infix expressions also work at the REPL with the curly infix reader of Gui
         title="Guile Scheme" alt="Guile Scheme web site" width="156" height="76"
         border="0"></a><br>
     <br>
-    <p>This version needs Guile Scheme version 3. Version 21.0.1 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
+    <p>This version needs Guile Scheme version 3. Version 22.0 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
       (the previous versions with Guile 3.0.7 on <b>Mac</b><font color="#9999ff"><b> </b><b>OS</b></font>
       and Guile 3.0.1 under <b>Linux</b>).<br>
       <br>

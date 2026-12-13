@@ -17,7 +17,7 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-;; version 21.0.1
+;; version 22.0
 
 ;; use: (use-modules (Scheme+))
 
@@ -69,7 +69,7 @@
 	(Scheme+ infix-with-precedence-to-prefix)
 	(Scheme+ operators-list)
 	(Scheme+ factorial)
-	((Scheme+ parser-declarations) #:select (declare-postfix-operator declare-prefix-operator))
+	((Scheme+ parser-declarations) #:select (declare-postfix-operator declare-prefix-operator declare-literal))
 	(Scheme+ type)
 	(Scheme+ flonum-fixnum)
 	((Scheme+ multiply) #:select ((· . orig-·) (× . orig-×)))
@@ -80,7 +80,7 @@
 
 
   ;; Guile : the version of Scheme+ (in Racket it is read in info.rkt)
-  (define version "21.0.1")
+  (define version "22.0")
 
   (define verbose #f) ; otherwise make garbage in curly-infix2prefix4racket
   
@@ -194,6 +194,7 @@
 	infix-operators-lst-for-parser
 	declare-postfix-operator
 	declare-prefix-operator
+	declare-literal
 	type
 	orig-*
 	orig--

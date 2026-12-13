@@ -294,7 +294,7 @@
 	    (pratt-infix-parser terms n-ary-and-or-creator)
 	    (!*-generic-infix-parser terms ; (reverse terms) ; will now reverse only later when expo
 				     ;; as we are in REPL/parsing generating source code we can use symbols for parsing
-				     infix-operators-lst-for-parser;-syntax
+				     (without-literals infix-operators-lst-for-parser);-syntax ; the literals are not operators
 				     n-ary-and-or-creator))))
 
 

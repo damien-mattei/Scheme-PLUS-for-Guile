@@ -42,8 +42,10 @@
 
 
 ;; operators predicates
+;; a literal declared with declare-literal (see operators-list.scm) is not an operator for the parser
 (define (operator? x)
-  (member x operators-lst))
+  (and (not (literal? x))
+       (member x operators-lst)))
 
 ;; syntax version
 ;; works with any (procedure,symbol,syntax)
@@ -59,14 +61,16 @@
 ;; #t
 
 (define (operator-syntax? x)
-  (member-generic x operators-lst-syntax))
+  (and (not (literal? x))
+       (member-generic x operators-lst-syntax)))
 
 (define (operator-symbol-or-syntax? x)
   (or (operator? x)
       (operator-syntax? x)))
 
 (define (arithmetic-operator? x)
-  (member-generic x arithmetic-operator-lst-syntax))
+  (and (not (literal? x))
+       (member-generic x arithmetic-operator-lst-syntax)))
 
 
 

@@ -60,12 +60,24 @@
        (begin (insert-in-prefix-unary-lst (quote op)) ... (void)))))
 
 
+  ;; (declare-literal op ...) : then the parser leaves op as it is written , it is no more an operator for it , because
+  ;; it belongs to the syntax of an other macro (in Racket : {f <+ (get-ffi-obj "f" lib (_fun _pointer -> _void))}
+  ;; keeps the -> of _fun)
+  ;; the reader stores the literals while reading (see verify-if-declaration-for-parser-then-store-it), the macro at the
+  ;; execution for the parser of the runtime
+  (define-syntax declare-literal
+    (syntax-rules ()
+      ((_ op ...)
+       (begin (insert-in-literal-lst (quote op)) ... (void)))))
+
+
   ;; each file read starts with empty declarations (only the factorial ! as postfix operator , only ~ as prefix unary operator)
   (define (reset-declarations-for-parser!)
     (reset-prefix-unary-lst!)
     (reset-postfix-lst!)
     (reset-executables-lst!)
-    (reset-data-lst!))
+    (reset-data-lst!)
+    (reset-literal-lst!))
 
 
   ;; called by the readers on each expression read : stores what the infix parser must know
@@ -80,6 +92,9 @@
 	   #t)
 	  ((eq? (car datum) 'declare-prefix-operator) ; (declare-prefix-operator op ...)
 	   (for-each insert-in-prefix-unary-lst (filter symbol? (cdr datum)))
+	   #f)
+	  ((eq? (car datum) 'declare-literal) ; (declare-literal op ...)
+	   (for-each insert-in-literal-lst (filter symbol? (cdr datum)))
 	   #f)
 	  ((and (memq (car datum) '(overload-unary-operator require-overload-unary-operator)) ; a prefix unary operator
 		(pair? (cdr datum))
@@ -177,6 +192,7 @@
 (export
 	declare-postfix-operator
 	declare-prefix-operator
+	declare-literal
 	verify-if-declaration-for-parser-then-store-it
 	reset-declarations-for-parser!)
  ; end module

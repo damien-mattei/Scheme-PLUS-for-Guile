@@ -181,8 +181,9 @@
 			   (not+-? f)
 			   (not (COMPOSITION-op? f))))
 		  (error "infix-prefix-postfix : state-1 : SYNTAX ERROR in parsing the remaining list: " L))
-		 ((or (SIGN-op? f)
-		      (COMPOSITION-op? f)) 'infix) ; + - ∘
+		 ((and (not (literal? f)) ; a literal declared with declare-literal is not an operator
+		       (or (SIGN-op? f)
+			   (COMPOSITION-op? f))) 'infix) ; + - ∘
 		 ;; at this point this could not be an operator
 		 (else (state-2 (cdr L)))))
 
@@ -218,7 +219,8 @@
 	  (define f (car L))
 	  #;(var-syntax2list f) ; useless : the tests below on f give the same result for a list or its syntax
 	  
-	  (cond ((COMPOSITION-op? f) 'infix)
+	  (cond ((literal? f) 'prefix) ; a literal declared with declare-literal is not an operator : (f -> x) is a call of f
+		((COMPOSITION-op? f) 'infix)
 		;;((SINGLE-VARIABLE-ASSIGNMENT-op? f) 'infix)
 		((ASSIGNMENT-op? f) 'infix)
 		((DEFINE-op? f) 'infix)
@@ -247,7 +249,7 @@
 	  
 	  (condx ((and (not (null? r))
                        (or (superscript? f) ; superscript exponentiation (power)
-                           (COMPOSITION-op? f) ; function composition
+                           (and (COMPOSITION-op? f) (not (literal? f))) ; function composition , not a literal
                            (operator-symbol-or-syntax? f)))
 		  'infix)
                  
