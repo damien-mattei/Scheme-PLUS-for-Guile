@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 22.1 for Guile Scheme<br>
+          style="color: #999999;"> <font size="+2">version 23.0 for Guile Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,12 +28,12 @@
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Gambit" target="_blank">Gambit</a>.</p>
-    <h2><u>Changes of version 22.1:</u></h2>
+    <h2><u>Changes of version 23.0:</u></h2>
 <p>The loops for , while and do ... while of Scheme+ are faster with the type annotation : in a region ANNOTATION-ON
 the parser translates them into loops whose variables are arguments , as the do of R7RS , instead of variables modified
 by an assignment at each turn. The program does not change. The new pragmas <b>LOOPS-OFF</b> and <b>LOOPS-ON</b> stop and
 start this translation by region. The conditions and the limits are in <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>. The same translation
-is in Scheme+ for Racket version 22.1.</p>
+is in Scheme+ for Racket version 23.0.</p>
 <p>With the annotation , {a ≠ b} of two numbers of known types is written (not (= a b)) , compiled inline by Guile. The
 benchmarks of Scheme+ are in examples/benchmarks.</p>
     <h2><u>Changes of version 22.0:</u></h2>
@@ -587,7 +587,7 @@ Short infix expressions also work at the REPL with the curly infix reader of Gui
         title="Guile Scheme" alt="Guile Scheme web site" width="156" height="76"
         border="0"></a><br>
     <br>
-    <p>This version needs Guile Scheme version 3. Version 22.1 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
+    <p>This version needs Guile Scheme version 3. Version 23.0 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
       (the previous versions with Guile 3.0.7 on <b>Mac</b><font color="#9999ff"><b> </b><b>OS</b></font>
       and Guile 3.0.1 under <b>Linux</b>).<br>
       <br>
