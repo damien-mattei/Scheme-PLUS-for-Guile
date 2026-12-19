@@ -22,7 +22,7 @@
 
 (define-module (SRFI-105 parser-common)
   #:use-module (ice-9 regex)
-  #:use-module ((SRFI-105 annot+) #:select (annot init-annot-data
+  #:use-module ((SRFI-105 annot+) #:select (annot-and-loops init-annot-data
 					     remove-types-and-annotation-markers
 					     insert-top-level-markers-in-module))
   #:export (annotate-or-remove-types
@@ -63,9 +63,15 @@
     (fl</fx . orig-<) (fx/fl< . orig-<) (fl>/fx . orig->) (fx/fl> . orig->) (fl<=/fx . orig-<=) (fx/fl<= . orig-<=)
     (fl>=/fx . orig->=) (fx/fl>= . orig->=) (fl=/fx . orig-=) (fx/fl= . orig-=) (fl≠/fx . orig-≠) (fx/fl≠ . orig-≠)))
 
+;; ≠ of two numbers (fx≠ , fl≠ ...) is written (not (orig-= a b)) , its definition : orig-≠ is a procedure of a library ,
+;; that the compiler of Guile does not compile inline
+(define not-equal-operations '(fx≠ fl≠ fl≠/fx fx/fl≠))
+
 (define (generic-arithmetic-of x)
   (cond ((symbol? x) (let ((p (assq x generic-arithmetic))) (if p (cdr p) x)))
 	((and (pair? x) (memq (car x) '(quote quasiquote syntax quasisyntax))) x)
+	((and (pair? x) (memq (car x) not-equal-operations) (list? x) (= (length x) 3))
+	 `(not (orig-= ,@(generic-arithmetic-of (cdr x)))))
 	((pair? x) (cons (generic-arithmetic-of (car x)) (generic-arithmetic-of (cdr x))))
 	(else x)))
 
@@ -85,7 +91,7 @@
 			   `(module aschemeplusprogram guile ,@forms)))) ; the annotation parser gets a module
 	   (init-annot-data ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)
 	   (let ((annotated (generic-arithmetic-of
-			     (annot modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst))))
+			     (annot-and-loops modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst))))
 	     (if module-form?
 		 (list annotated)
 		 (cdddr annotated))))) ; remove the envelope : keep the forms of the file

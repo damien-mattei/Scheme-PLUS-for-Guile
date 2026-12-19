@@ -46,6 +46,7 @@
 	((Scheme+ source-locations) #:select (link-form! link-cell! relink-form! enter-form! leave-form!))
 	(SRFI-105 scheme-types)
 	(SRFI-105 racket-types)
+	(SRFI-105 loops)
 	((Scheme+ parse-square-brackets) #:select (parse-square-brackets-arguments-lister-syntax))) ; the port of the debug traces when they are off
 
   
@@ -1092,7 +1093,7 @@
           ((or (quote-or-quasi? (car s)) ; (quote ...) , (quasiquote ...)
                (SYNTAX-QUOTE-op? (car s))) ; (syntax ...) , (quasisyntax ...) , (quote-syntax ...)
            s)
-          ((annotation-marker? (car s)) (link-form! (remove-annotation-markers (cdr s)) s))
+          ((or (annotation-marker? (car s)) (loops-marker? (car s))) (link-form! (remove-annotation-markers (cdr s)) s))
           #;(else (cons (remove-annotation-markers (car s))
                       (remove-annotation-markers (cdr s))))
           (else (link-cell! (cons (remove-annotation-markers (car s)) ; the copy keeps the locations of the source
@@ -1336,13 +1337,13 @@
   ; after it are dropped (no code follows them). Otherwise the forms will be put in a module by the caller and the
   ; markers stay between the forms.
   (define (insert-top-level-markers-in-module forms)
-    {code <+ (filter (λ (f) (not (annotation-marker? f))) forms)}
+    {code <+ (filter (λ (f) (not (or (annotation-marker? f) (loops-marker? f)))) forms)}
     (cond ((null? code) '()) ; only pragmas , no code
           ((and (null? (cdr code))
                 (pair? (car code))
                 (eq? 'module (car (car code))))
            {modul <+ (car code)}
-           {markers-before <+ (take-while annotation-marker? forms)}
+           {markers-before <+ (take-while (λ (f) (or (annotation-marker? f) (loops-marker? f))) forms)}
            #;(list (append (list (first modul) (second modul) (third modul)) ; (module name language
                          markers-before
                          (cdddr modul))) ; body ...)
@@ -2811,7 +2812,7 @@
           ; The marker itself is removed from the code.
           ((annotation-marker? (first L))
            (parameterize ((annotation-active? (eq? (first L) annotation-on-symbol)))
-             (process-lst-for-annot (rest L) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)))
+             (keep-region (process-lst-for-annot (rest L) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst))))
           (else ; it should be a non empty list
             (define fst (first L))
             (define rst (rest L))
@@ -4042,6 +4043,21 @@
                                 (if {(length entry) = 3} (first entry) '(?))))
                       {ovrld-table[name]})
         '()))
+  ; #t when the annotation is followed by the translation of the loops : process-lst-for-annot leaves a marker of region
+  ; instead of each pragma ANNOTATION-ON / ANNOTATION-OFF , the loops are translated only in the regions ANNOTATION-ON
+  (define keep-regions? (make-parameter #f))
+  (define (keep-region processed-rest)
+    (if (and (keep-regions?) (not (null? processed-rest)))
+        (cons (if (annotation-active?) annotation-on-region annotation-off-region) processed-rest)
+        processed-rest))
+
+  ; the annotation , then the loops for , while and do ... while translated into loops with arguments ((SRFI-105 loops)) ;
+  ; s : (module name language form ...) , in the language guile := does not define a variable
+  (define (annot-and-loops s ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+    {annotated <+ (parameterize ((keep-regions? #t))
+                    (annot s ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst))}
+    (translate-loops annotated (not (eq? (caddr s) 'guile)) relink-form! (annotation-active?)))
+
 
   ; annotate a level of expression
   ; we also need for agument some hash tables , possibly multiples
@@ -4077,6 +4093,7 @@
 
 (export
 	annot
+	annot-and-loops
 	type-for-repl
 	remove-expr
 	init-annot-data

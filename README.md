@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 22.0 for Guile Scheme<br>
+          style="color: #999999;"> <font size="+2">version 22.1 for Guile Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,6 +28,14 @@
     The differences with the Racket version are listed in the changes of version 20.2 below (mainly : &lt;- and := only assign , a variable is
     defined with &lt;+ , and the programs are converted by a parser before Guile loads or compiles them).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chicken" target="_blank">CHICKEN</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Gambit" target="_blank">Gambit</a>.</p>
+    <h2><u>Changes of version 22.1:</u></h2>
+<p>The loops for , while and do ... while of Scheme+ are faster with the type annotation : in a region ANNOTATION-ON
+the parser translates them into loops whose variables are arguments , as the do of R7RS , instead of variables modified
+by an assignment at each turn. The program does not change. The new pragmas <b>LOOPS-OFF</b> and <b>LOOPS-ON</b> stop and
+start this translation by region. The conditions and the limits are in <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>. The same translation
+is in Scheme+ for Racket version 22.1.</p>
+<p>With the annotation , {a ≠ b} of two numbers of known types is written (not (= a b)) , compiled inline by Guile. The
+benchmarks of Scheme+ are in examples/benchmarks.</p>
     <h2><u>Changes of version 22.0:</u></h2>
 <p>The new declaration <code>(declare-literal op ...)</code> tells the parser of Scheme+ to leave <code>op</code> as it
 is written in the rest of the file : <code>op</code> is no more an infix operator for it , because it belongs to the
@@ -70,6 +78,7 @@ guile -L &lt;directory of Scheme+ for Guile&gt; program.scm
 <ul>
 <li><b>&lt;- and := only assign</b> (set!) , they never define a variable : a variable is defined with <b>&lt;+</b> (or define , declare). In Racket := and &lt;- define a name not yet bound. The parser writes a warning on stderr for an assignment to a name defined nowhere in the program.</li>
 <li><b>The type annotation</b> infers the types , resolves the overloads , the square brackets and the assignments of vectors at conversion time (2 to 5 times faster on the benchmarks) , but writes the generic operations of Guile (+ , * , &lt; ...) instead of fl+ , fx* ... : in Guile the operations of (rnrs arithmetic flonums) and (rnrs arithmetic fixnums) check their arguments and are not compiled inline , the annotated code was 5 to 11 times slower with them.</li>
+<li>In a region ANNOTATION-ON the parser translates also the loops for , while and do ... while of Scheme+ into loops with arguments , as the do of R7RS , as in Racket ; the pragma <b>LOOPS-OFF</b> stops it , by region as ANNOTATION-OFF , <b>LOOPS-ON</b> starts it again : see <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>.</li>
 <li>The procedures known by the infix parser (a procedure is not an operand) are those of the module (guile) , not those of racket/base : for example string-split is a procedure in Guile.</li>
 <li>The overloaded operator gets its original from the current binding of its name , or from a Guile module given by its name : (overload-procedure first (srfi srfi-1) vector-first (vector?)).</li>
 <li>No source locations (the converted file is a new file) , no exact complex numbers in Guile (0+2i is read 0.0+2.0i).</li>
@@ -93,7 +102,7 @@ display fib(25)
 </pre>
 <p>is <code>(use-modules (Scheme+)) (define (fib n) (if (&lt; n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (display (fib 25))</code>. An empty line ends an expression. As specified by SRFI 110 , a directive written alone at the beginning of a line changes the reading from the next datum : <code>#!curly-infix</code> reads the rest of the file with the rules of SRFI 105 , <code>#!sweet</code> goes back to the sweet-expressions , <code>#!no-sweet</code> reads with the read of Guile. A file written with parenthesis gives the same forms as with curly-infix2prefix4guile.scm , except two forms glued without a space : in sweet-expressions <code>(display x)(newline)</code> is the call <code>((display x) newline)</code>. The parser gives the same code as the one of SRFI 110 for Racket , checked on 9 programs. The Makefile of examples/ converts the files named *-sweet+.scm with this parser , the other ones with curly-infix2prefix4guile.scm.</p>
 <p><b>After an update of Scheme+ , remove the compiled files of Guile</b> (rm -rf ~/.cache/guile) : Guile does not recompile a module when a module it imports has changed.</p>
-<p><b>Tests:</b> tests/run-tests.sh (693 checks , the tests of Scheme+ for Racket and of SRFI 110 for Racket written with SRFI 64 , and the test suite of the sweet-expression reader of the <a href="https://sourceforge.net/p/readable/code" target="_blank">Readable project</a> : the 456 tests pass in the strict SRFI 105 mode).</p>
+<p><b>Tests:</b> tests/run-tests.sh (759 checks , the tests of Scheme+ for Racket and of SRFI 110 for Racket written with SRFI 64 , and the test suite of the sweet-expression reader of the <a href="https://sourceforge.net/p/readable/code" target="_blank">Readable project</a> : the 456 tests pass in the strict SRFI 105 mode).</p>
 <br>
     <h2><u>1. Scheme+ at a glance:&nbsp;</u></h2>
     <p><b>Scheme+ is an extension of the syntax of the <a href="https://en.wikipedia.org/wiki/Scheme_%28programming_language%29"
@@ -578,7 +587,7 @@ Short infix expressions also work at the REPL with the curly infix reader of Gui
         title="Guile Scheme" alt="Guile Scheme web site" width="156" height="76"
         border="0"></a><br>
     <br>
-    <p>This version needs Guile Scheme version 3. Version 22.0 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
+    <p>This version needs Guile Scheme version 3. Version 22.1 has been developed and tested with Guile 3.0.9 under <b>Linux</b>
       (the previous versions with Guile 3.0.7 on <b>Mac</b><font color="#9999ff"><b> </b><b>OS</b></font>
       and Guile 3.0.1 under <b>Linux</b>).<br>
       <br>
@@ -1245,6 +1254,8 @@ network and the matrix are classes of GOOPS ;</li>
 </ul>
 <p>The three use the type annotation (ANNOTATION-ON) : the parser resolves the square brackets of the vectors and of the
 matrices and the overloads when it converts the programs.</p>
+<p>The benchmarks of Scheme+ (floats , product of matrices , integers , trapezoids) are in
+<a href="examples/benchmarks">examples/benchmarks/</a> : <b>./run-benchmarks.sh</b>.</p>
 
     
 <h2><br>

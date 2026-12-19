@@ -63,6 +63,7 @@ ANNOTATION-ON
 (define (multiply-matrix-matrix M1 M2)
   {(n1 p1) <+ (dim-matrix-vect M1)}
   {(n2 p2) <+ (dim-matrix-vect M2)}
+  (type ℕ p1) ; the test {k < p1} of the loop below is typed
   (when {p1 ≠ n2} (error "matrix-by-vectors.* : matrix product impossible, incompatible dimensions"))
   (type vector? v1 v2 {v1[]} {v2[]}) ; vectors of vectors : v1[i][k] and v2[k][j] are specialized for vectors
   ;; the elements are reals : the product below is typed (the overload of * holds for the whole module : without these
