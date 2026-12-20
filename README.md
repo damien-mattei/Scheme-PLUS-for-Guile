@@ -1256,6 +1256,16 @@ network and the matrix are classes of GOOPS ;</li>
 matrices and the overloads when it converts the programs.</p>
 <p>The benchmarks of Scheme+ (floats , product of matrices , integers , trapezoids) are in
 <a href="examples/benchmarks">examples/benchmarks/</a> : <b>./run-benchmarks.sh</b>.</p>
+<p><b>Speed : the garbage collector of Guile.</b> Guile starts with a small heap , and a program that allocates many floats
+, vectors or closures can spend a large part of its time in the garbage collector. A larger heap at the start , with the
+environment variable GC_INITIAL_HEAP_SIZE (in bytes , here 400 MB) , can make it faster without any change in the program
+:</p>
+<pre>
+GC_INITIAL_HEAP_SIZE=400000000 guile -L &lt;directory of Scheme+ for Guile&gt; program.scm
+</pre>
+<p>The back propagation (version 3 , its network SINE with 5000 iterations) takes 5.7 s instead of 8.5 s , with 18
+collections instead of about 2400. A program that allocates little does not gain (the integers of the benchmarks for
+example).</p>
 
     
 <h2><br>
