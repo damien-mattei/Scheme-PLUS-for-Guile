@@ -1550,6 +1550,39 @@
   (check-equal? (list 1 #;#;2 3) '(1))
   (check-equal? (list 1 #;{2 + 3} 4) '(1 4))
 
+  ;; 49. (type ℕ k) before the initialisation of k : k stays ℕ when the value is a natural , {v[k]} is then a vector-ref ;
+  ;;     another value (k - 1) gives back its own type , and an inner k that is not declared is another variable
+  (define (p49-before v)
+    (type vector? v)
+    (type ℕ k)
+    {k <+ 0}
+    {s <+ 0}
+    (while {k < (vector-length v)}
+      {s := s + v[k]}
+      {k := k + 1})
+    s)
+  (define (p49-minus v)                                     ; {k := k - 1} : k is only a fixnum after it
+    (type vector? v)
+    (type ℕ k)
+    {k <+ 0}
+    {k := k - 1}
+    {v[k]})
+  (define (p49-inner v)                                     ; the k of the inner block is not declared : -1 is the last one
+    (type vector? v)
+    (type ℕ k)
+    {k <+ 1}
+    (define (inner)
+      {k <+ 0}
+      {s <+ 0}
+      (while {k > -3}
+        {s := s + v[k]}
+        {k := k - 1})
+      s)
+    {(inner) + k})
+  (check-equal? (p49-before (vector 1 2 3)) 6)
+  (check-equal? (p49-minus (vector 1 2 3)) 3)
+  (check-equal? (p49-inner (vector 1 2 3)) 7)
+
   ;; If rackunit printed no FAILURE / ERROR block above, every check passed.
   (displayln "test-curly-infix+ : done")
 

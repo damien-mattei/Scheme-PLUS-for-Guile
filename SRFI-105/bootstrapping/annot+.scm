@@ -1643,6 +1643,14 @@
          (not (memq ': indexes))
          (kinds-of-operands (map kind indexes))))
 
+  ; a variable declared ℕ keeps this type when the value assigned is a natural too (a literal >= 0 , a ℕ , their sum or
+  ; product) : {k <+ 0} or {k := k + 1} after (type ℕ k) ; the type of the value , fixnum? , would replace ℕ and {v[k]} would
+  ; test the sign of k ; declared : the type of var , for a definition its type at this level only (an inner k is another k)
+  (define (natural-stays? declared var value ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+    (and (symbol? var)
+         (eq? declared 'natural-fixnum?)
+         (eq? (indexes-kind (list '$bracket-apply$ var value) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst) 'natural)))
+
   ; M[i j] and M[i][j] are the same access to a vector of vectors : the type of an access s with n >= 2 indexes is the
   ; type of the nested access (only for the type , the code is not changed) , #f with one index , a slice or an object
   ; with overloaded square brackets : {M[0 1]} with (type #(#(flonum?)) M) --> flonum? (#(flonum?) before : one level)
@@ -3813,7 +3821,9 @@
                  (map-in-order (λ (L) (map-in-order (λ (x tip) (update-type tip x annot-ht)) ; LHS = ((x y) (a b) ...) deal with multiple values returned
                                   L RmostHS-type))
                       LHS)
-                 (map-in-order (λ (x) (unless (overloaded-square-brackets-access? x ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+                 (map-in-order (λ (x) (unless (or (overloaded-square-brackets-access? x ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+                                                  (natural-stays? (find-type x ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+                                                                  x RmostHS ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst))
                                         (update-type RmostHS-type x annot-ht)))
                       LHS)))
            ;  we must recall annot() on the arguments now:
@@ -3859,7 +3869,9 @@
                  (map-in-order (λ (L) (map-in-order (λ (x tip) (update-type tip x annot-ht)) ; LHS = ((x y) (a b) ...) deal with multiple values returned
                                   L RmostHS-type))
                       LHS)
-                 (map-in-order (λ (x) (update-type RmostHS-type x annot-ht))
+                 (map-in-order (λ (x) (unless (natural-stays? (and (hash-table-exists? annot-ht x) {annot-ht[x]})
+                                                                 x RmostHS ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+                                        (update-type RmostHS-type x annot-ht)))
                       LHS)))
            ; a definition whose value has an unknown type : the defined names are local bindings without type , they
            ; hide the outer variables of the same name (unless they have already a type at this level)
