@@ -140,11 +140,6 @@
 	for
 	continue
 	break
-	for-basic
-	for-next
-	for-basic/break
-	for-basic/break-cont
-	for/break-cont
 	for-each-in
 	condx
 	repeat
